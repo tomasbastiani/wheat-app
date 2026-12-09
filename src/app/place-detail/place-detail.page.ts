@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -55,6 +55,7 @@ const OFFERS: { field: string; emoji: string; label: string }[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-place-detail',
   standalone: true,
   templateUrl: './place-detail.page.html',
@@ -62,6 +63,10 @@ const OFFERS: { field: string; emoji: string; label: string }[] = [
   imports: [IonContent, IonBackButton, IonButton, IonIcon, IonSkeletonText],
 })
 export class PlaceDetailPage implements OnInit {
+  private route = inject(ActivatedRoute);
+  private googlePlacesService = inject(GooglePlacesService);
+  private placeStore = inject(PlaceStore);
+
   place?: Place;
   loadingDetails = true;
   /** No se pudo traer la ficha completa (se muestra lo que vino de la lista) */
@@ -90,11 +95,7 @@ export class PlaceDetailPage implements OnInit {
 
   private placeId = '';
 
-  constructor(
-    private route: ActivatedRoute,
-    private googlePlacesService: GooglePlacesService,
-    private placeStore: PlaceStore,
-  ) {
+  constructor() {
     addIcons({
       accessibility, bagHandle, bicycle, calendar, call, car, card, chevronDown, cloudOfflineOutline,
       football, globeOutline, happy, locationOutline, musicalNotes, navigate, paw, people, restaurant,

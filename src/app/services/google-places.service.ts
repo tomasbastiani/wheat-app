@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -11,9 +11,9 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class GooglePlacesService {
-  private baseUrl = environment.apiUrl;
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private baseUrl = environment.apiUrl;
 
   /** Lugares en un radio de 100 m (Nearby Search) */
   getNearbyRestaurants(lat: number, lng: number): Observable<any> {

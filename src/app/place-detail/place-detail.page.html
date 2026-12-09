@@ -22,7 +22,7 @@
         <div class="photos" (scroll)="onPhotosScroll($event)">
           @for (photo of photos; track photo.url) {
             <figure>
-              <img [src]="photo.url" [alt]="place?.name" loading="lazy" />
+              <img [src]="photo.url" [alt]="place?.name ?? ''" loading="lazy" />
               @if (photo.author) {
                 <figcaption>Foto: {{ photo.author }}</figcaption>
               }

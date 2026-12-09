@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -42,6 +42,7 @@ const SEARCH_OFFSETS = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-search-wheat',
   standalone: true,
   templateUrl: './search-wheat.component.html',
@@ -52,6 +53,13 @@ const SEARCH_OFFSETS = [
   ],
 })
 export class SearchWheatComponent implements OnInit, AfterViewInit, OnDestroy {
+  private googlePlacesService = inject(GooglePlacesService);
+  private placeStore = inject(PlaceStore);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private zone = inject(NgZone);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   @ViewChild('map', { static: true }) mapElement!: ElementRef<HTMLDivElement>;
 
   state: ViewState = 'loading';
@@ -75,14 +83,7 @@ export class SearchWheatComponent implements OnInit, AfterViewInit, OnDestroy {
   private userMarker?: google.maps.Marker;
   private viewReady = false;
 
-  constructor(
-    private googlePlacesService: GooglePlacesService,
-    private placeStore: PlaceStore,
-    private route: ActivatedRoute,
-    private router: Router,
-    private zone: NgZone,
-    private host: ElementRef<HTMLElement>,
-  ) {
+  constructor() {
     addIcons({ bagHandle, bicycle, calendar, chevronForward, cloudOfflineOutline, happy, paw, star, sunny, time });
   }
 

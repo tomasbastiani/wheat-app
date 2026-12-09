@@ -1,0 +1,4 @@
+# Navegadores objetivo: la política de soporte de Angular 22 (Baseline "widely available"
+# a la fecha de esa versión). Está fijada acá para que browserslist no tome la configuración
+# de un package.json de una carpeta superior. Actualizar la fecha al subir de major de Angular.
+baseline widely available on 2026-05-07

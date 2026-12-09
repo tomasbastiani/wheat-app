@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   AlertController,
@@ -27,6 +27,7 @@ interface SavedLocation {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-ubication',
   templateUrl: './ubication.component.html',
   styleUrls: ['./ubication.component.scss'],
@@ -34,6 +35,12 @@ interface SavedLocation {
   imports: [IonHeader, IonToolbar, IonButtons, IonBackButton, IonContent, IonButton, IonIcon, IonSpinner],
 })
 export class UbicationComponent implements AfterViewInit, OnDestroy {
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private zone = inject(NgZone);
+  private toastController = inject(ToastController);
+  private alertController = inject(AlertController);
+
   @ViewChild('addressInput', { static: true }) addressInput!: ElementRef<HTMLInputElement>;
 
   category?: FoodCategory;
@@ -44,13 +51,7 @@ export class UbicationComponent implements AfterViewInit, OnDestroy {
   private autocomplete?: google.maps.places.Autocomplete;
   private selectedAddress?: string;
 
-  constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private zone: NgZone,
-    private toastController: ToastController,
-    private alertController: AlertController,
-  ) {
+  constructor() {
     addIcons({ closeCircle, locate, search, timeOutline });
     this.route.queryParamMap.subscribe((params) => {
       this.category = findCategory(params.get('categoria'));

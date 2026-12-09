@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonContent, IonIcon, IonRippleEffect } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -6,6 +6,7 @@ import { arrowForward, locationSharp, search } from 'ionicons/icons';
 import { FOOD_CATEGORIES, FoodCategory } from '../shared/categories';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-home',
   standalone: true,
   imports: [IonContent, IonIcon, IonRippleEffect],
@@ -13,10 +14,12 @@ import { FOOD_CATEGORIES, FoodCategory } from '../shared/categories';
   styleUrls: ['home.page.scss'],
 })
 export class HomePage {
+  private router = inject(Router);
+
   categories = FOOD_CATEGORIES;
   greeting = this.getGreeting();
 
-  constructor(private router: Router) {
+  constructor() {
     addIcons({ arrowForward, locationSharp, search });
   }
 
