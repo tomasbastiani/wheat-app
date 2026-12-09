@@ -1,5 +1,5 @@
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideIonicAngular } from '@ionic/angular/standalone';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -13,7 +13,7 @@ describe('PlaceDetailPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PlaceDetailPage],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideIonicAngular()],
+      providers: [provideRouter([]), provideHttpClient(withXhr()), provideHttpClientTesting(), provideIonicAngular()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PlaceDetailPage);

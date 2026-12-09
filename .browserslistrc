@@ -1,16 +1,4 @@
-# This file is used by the build system to adjust CSS and JS output to support the specified browsers below.
-# For additional information regarding the format and rule options, please see:
-# https://github.com/browserslist/browserslist#queries
-
-# For the full list of supported browsers by the Angular framework, please see:
-# https://angular.io/guide/browser-support
-
-# You can see what browsers were selected by your queries by running:
-#   npx browserslist
-
-Chrome >=79
-ChromeAndroid >=79
-Firefox >=70
-Edge >=79
-Safari >=14
-iOS >=14
+# Navegadores objetivo: la política de soporte de Angular 22 (Baseline "widely available"
+# a la fecha de esa versión). Está fijada acá para que browserslist no tome la configuración
+# de un package.json de una carpeta superior. Actualizar la fecha al subir de major de Angular.
+baseline widely available on 2026-05-07
