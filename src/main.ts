@@ -1,6 +1,15 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
+import {
+  RouteReuseStrategy,
+  provideRouter,
+  withPreloading,
+  PreloadAllModules,
+} from '@angular/router';
+import {
+  IonicRouteStrategy,
+  provideIonicAngular,
+} from '@ionic/angular/standalone';
 import { provideHttpClient } from '@angular/common/http';
 
 import { routes } from './app/app.routes';
@@ -15,14 +24,17 @@ import { GOOGLE_MAPS_BROWSER_KEY } from './environments/maps-key';
  */
 function loadGoogleMaps(): Promise<void> {
   if (!GOOGLE_MAPS_BROWSER_KEY) {
-    console.warn('Falta la clave de Google Maps en src/environments/maps-key.ts');
+    console.warn(
+      'Falta la clave de Google Maps en src/environments/maps-key.ts'
+    );
     return Promise.resolve();
   }
   return new Promise((resolve) => {
     const script = document.createElement('script');
     script.src =
-      `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_BROWSER_KEY)}` +
-      '&libraries=places&language=es';
+      `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(
+        GOOGLE_MAPS_BROWSER_KEY
+      )}` + '&libraries=places&language=es';
     script.onload = () => resolve();
     script.onerror = () => {
       console.error('No se pudo cargar Google Maps');
@@ -35,10 +47,11 @@ function loadGoogleMaps(): Promise<void> {
 loadGoogleMaps().then(() =>
   bootstrapApplication(AppComponent, {
     providers: [
+      provideZoneChangeDetection(),
       { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
       provideIonicAngular(),
       provideRouter(routes, withPreloading(PreloadAllModules)),
       provideHttpClient(),
     ],
-  }),
+  })
 );
