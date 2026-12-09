@@ -16,6 +16,7 @@ import {
 } from 'ionicons/icons';
 import { GooglePlacesService } from '../services/google-places.service';
 import { Place, directionsUrl, formatCount, formatDistance, savedCenter, toPlace } from '../shared/place';
+import { openExternal } from '../shared/external';
 import { PlaceStore } from '../shared/place-store';
 
 interface Photo { url: string; author?: string }
@@ -135,11 +136,11 @@ export class PlaceDetailPage implements OnInit {
   }
 
   openDirections() {
-    if (this.place) window.open(directionsUrl(this.place), '_blank');
+    if (this.place) openExternal(directionsUrl(this.place));
   }
 
   openWebsite() {
-    if (this.website) window.open(this.website, '_blank');
+    openExternal(this.website);
   }
 
   async share() {
