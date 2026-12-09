@@ -68,3 +68,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Clave de Google Maps del navegador (ver src/environments/maps-key.example.ts)
+/src/environments/maps-key.ts
+
+# Restos de merges
+*.orig

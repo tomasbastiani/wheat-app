@@ -1,0 +1,163 @@
+<ion-header class="w-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/ubication" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-kicker">Cerca de</span>
+      <span class="title-place">{{ locationLabel }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="change-btn" (click)="changeLocation()">Cambiar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="map-wrap">
+    <div #map class="map"></div>
+    @if (state === 'loading') {
+      <div class="map-loading" aria-hidden="true"></div>
+    }
+  </div>
+
+  <div class="sheet">
+    <div class="filters" role="toolbar" aria-label="Categorías">
+      <button type="button" class="chip" [class.active]="!activeCategory" (click)="setCategory()">Todo</button>
+      @for (category of categories; track category.id) {
+        <button
+          type="button"
+          class="chip category"
+          [class.active]="activeCategory?.id === category.id"
+          (click)="setCategory(category)"
+        >
+          <span aria-hidden="true">{{ category.emoji }}</span>
+          {{ category.label }}
+        </button>
+      }
+    </div>
+
+    <div class="filters services" role="toolbar" aria-label="Servicios">
+      @for (filter of serviceFilters; track filter.id) {
+        <button
+          type="button"
+          class="chip small"
+          [class.active]="activeServices.has(filter.id)"
+          [attr.aria-pressed]="activeServices.has(filter.id)"
+          (click)="toggleService(filter)"
+        >
+          <ion-icon [name]="filter.icon" aria-hidden="true"></ion-icon>
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    @switch (state) {
+      @case ('loading') {
+        <p class="count">Buscando lugares…</p>
+        @for (i of skeletons; track i) {
+          <div class="card skeleton">
+            <ion-skeleton-text class="photo" [animated]="true"></ion-skeleton-text>
+            <div class="body">
+              <ion-skeleton-text [animated]="true" style="width: 70%; height: 16px"></ion-skeleton-text>
+              <ion-skeleton-text [animated]="true" style="width: 50%; height: 12px"></ion-skeleton-text>
+              <ion-skeleton-text [animated]="true" style="width: 40%; height: 12px"></ion-skeleton-text>
+            </div>
+          </div>
+        }
+      }
+
+      @case ('error') {
+        <div class="state">
+          <div class="state-icon"><ion-icon name="cloud-offline-outline"></ion-icon></div>
+          <h2>{{ errorTitle }}</h2>
+          <p>{{ errorDetail }}</p>
+          <ion-button (click)="load()">Reintentar</ion-button>
+          <ion-button fill="clear" (click)="changeLocation()">Cambiar ubicación</ion-button>
+        </div>
+      }
+
+      @case ('ready') {
+        @if (visiblePlaces.length > 0) {
+          <p class="count">
+            {{ visiblePlaces.length }} {{ visiblePlaces.length === 1 ? 'lugar' : 'lugares' }}
+            <span>· ordenados por distancia</span>
+          </p>
+
+          @for (place of visiblePlaces; track place.id) {
+            <button
+              type="button"
+              class="card"
+              [id]="'place-' + place.id"
+              [class.selected]="place.id === selectedId"
+              (click)="openPlace(place)"
+            >
+              <div class="photo">
+                @if (place.photoUrl) {
+                  <img [src]="place.photoUrl" [alt]="place.name" loading="lazy" (error)="place.photoUrl = undefined" />
+                } @else {
+                  <span aria-hidden="true">🍽️</span>
+                }
+              </div>
+
+              <div class="body">
+                <h3>{{ place.name }}</h3>
+                <p class="meta">
+                  @if (place.rating) {
+                    <span class="rating">
+                      <ion-icon name="star" aria-hidden="true"></ion-icon>
+                      {{ place.rating.toFixed(1) }}
+                      @if (place.ratingCount) {
+                        <span class="muted">({{ formatCount(place.ratingCount) }})</span>
+                      }
+                    </span>
+                    <span class="dot">·</span>
+                  }
+                  @if (place.price) {
+                    <span>{{ place.price }}</span>
+                    <span class="dot">·</span>
+                  }
+                  @if (place.distance !== undefined) {
+                    <span>{{ formatDistance(place.distance) }}</span>
+                  }
+                </p>
+                <p class="meta">
+                  @if (place.openNow === true) {
+                    <span class="status open">Abierto</span>
+                    @if (place.closesAt) {
+                      <span class="muted">· cierra {{ place.closesAt }}</span>
+                    }
+                  } @else if (place.openNow === false) {
+                    <span class="status closed">Cerrado</span>
+                  }
+                  @if (place.type) {
+                    @if (place.openNow !== undefined) {
+                      <span class="dot">·</span>
+                    }
+                    <span class="muted type">{{ place.type }}</span>
+                  }
+                </p>
+              </div>
+
+              <ion-icon class="chevron" name="chevron-forward" aria-hidden="true"></ion-icon>
+            </button>
+          }
+
+          <p class="attribution">Datos de Google Maps</p>
+        } @else {
+          <div class="state">
+            <div class="state-icon"><span aria-hidden="true">🍽️</span></div>
+            <h2>No encontramos lugares</h2>
+            @if (hasFilters) {
+              <p>No hay resultados con estos filtros en la zona.</p>
+              <ion-button (click)="clearFilters()">Quitar filtros</ion-button>
+            } @else {
+              <p>Probá con otra dirección o una zona más céntrica.</p>
+              <ion-button (click)="changeLocation()">Cambiar ubicación</ion-button>
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+</ion-content>

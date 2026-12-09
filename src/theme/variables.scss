@@ -1,2 +1,104 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+// Tema de Wheat
+// Paleta cálida (trigo / horno) pensada para comida. Se carga después de
+// global.scss, así que pisa los valores de Ionic, incluida la paleta oscura.
+
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  // Primario: naranja tostado (texto blanco encima, contraste ~5:1)
+  --ion-color-primary: #c2560c;
+  --ion-color-primary-rgb: 194, 86, 12;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ab4c0b;
+  --ion-color-primary-tint: #c86724;
+
+  // Secundario: dorado trigo (texto oscuro encima)
+  --ion-color-secondary: #e9b44c;
+  --ion-color-secondary-rgb: 233, 180, 76;
+  --ion-color-secondary-contrast: #1f1a17;
+  --ion-color-secondary-contrast-rgb: 31, 26, 23;
+  --ion-color-secondary-shade: #cd9e43;
+  --ion-color-secondary-tint: #ebbc5e;
+
+  --ion-color-success: #2e7d4f;
+  --ion-color-success-rgb: 46, 125, 79;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e46;
+  --ion-color-success-tint: #438a61;
+
+  --ion-color-danger: #c0392b;
+  --ion-color-danger-rgb: 192, 57, 43;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #a93226;
+  --ion-color-danger-tint: #c64d40;
+
+  --ion-color-dark: #1f1a17;
+  --ion-color-dark-rgb: 31, 26, 23;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1b1714;
+  --ion-color-dark-tint: #35312e;
+
+  // Superficies y texto
+  --ion-background-color: #fbf7f1;
+  --ion-background-color-rgb: 251, 247, 241;
+  --ion-text-color: #1f1a17;
+  --ion-text-color-rgb: 31, 26, 23;
+  --ion-toolbar-background: #fbf7f1;
+  --ion-item-background: #ffffff;
+
+  // Tokens propios de la app
+  --w-bg: #fbf7f1;
+  --w-surface: #ffffff;
+  --w-surface-2: #f3ece2;
+  --w-text: #1f1a17;
+  --w-muted: #6f655c;
+  --w-border: #e8dfd3;
+  --w-accent: var(--ion-color-primary);
+  --w-accent-soft: #fbe6d6;
+  --w-gold: #e9b44c;
+  --w-gold-soft: #fbefd3;
+  --w-open: #2e7d4f;
+  --w-closed: #c0392b;
+  --w-shadow: 0 1px 2px rgba(31, 26, 23, 0.06), 0 6px 20px rgba(31, 26, 23, 0.07);
+  --w-shadow-lg: 0 10px 30px rgba(31, 26, 23, 0.14);
+  --w-radius: 20px;
+  --w-radius-sm: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  // .ios/.md: la paleta oscura de Ionic usa esos selectores, más específicos
+  :root,
+  :root.ios,
+  :root.md {
+    --ion-color-primary: #f28c3b;
+    --ion-color-primary-rgb: 242, 140, 59;
+    --ion-color-primary-contrast: #1a1410;
+    --ion-color-primary-contrast-rgb: 26, 20, 16;
+    --ion-color-primary-shade: #d57b34;
+    --ion-color-primary-tint: #f3984f;
+
+    --ion-background-color: #15110e;
+    --ion-background-color-rgb: 21, 17, 14;
+    --ion-text-color: #f5efe8;
+    --ion-text-color-rgb: 245, 239, 232;
+    --ion-toolbar-background: #15110e;
+    --ion-item-background: #201b17;
+
+    --w-bg: #15110e;
+    --w-surface: #201b17;
+    --w-surface-2: #2a241f;
+    --w-text: #f5efe8;
+    --w-muted: #b3a89c;
+    --w-border: #352e28;
+    --w-accent-soft: #3b2616;
+    --w-gold-soft: #3a2f17;
+    --w-open: #5cc48a;
+    --w-closed: #f07467;
+    --w-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+    --w-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}

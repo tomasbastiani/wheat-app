@@ -1,0 +1,207 @@
+<ion-content [fullscreen]="true">
+  <div class="top-bar">
+    <ion-back-button class="round-btn" defaultHref="/search-wheat" text=""></ion-back-button>
+    @if (canShare && mapsUrl) {
+      <button type="button" class="round-btn" aria-label="Compartir" (click)="share()">
+        <ion-icon name="share-social-outline"></ion-icon>
+      </button>
+    }
+  </div>
+
+  @if (failed) {
+    <div class="state">
+      <div class="state-icon"><ion-icon name="cloud-offline-outline"></ion-icon></div>
+      <h2>No pudimos cargar este lugar</h2>
+      <p>El servicio de mapas no respondió. Intentá de nuevo en unos minutos.</p>
+      <ion-button (click)="loadDetails()">Reintentar</ion-button>
+    </div>
+  } @else {
+    <!-- Fotos -->
+    <div class="hero" [class.empty]="photos.length === 0">
+      @if (photos.length > 0) {
+        <div class="photos" (scroll)="onPhotosScroll($event)">
+          @for (photo of photos; track photo.url) {
+            <figure>
+              <img [src]="photo.url" [alt]="place?.name" loading="lazy" />
+              @if (photo.author) {
+                <figcaption>Foto: {{ photo.author }}</figcaption>
+              }
+            </figure>
+          }
+        </div>
+        @if (photos.length > 1) {
+          <span class="photo-count">{{ photoIndex + 1 }} / {{ photos.length }}</span>
+        }
+      } @else if (loadingDetails) {
+        <ion-skeleton-text class="hero-skeleton" [animated]="true"></ion-skeleton-text>
+      } @else {
+        <span class="hero-emoji" aria-hidden="true">🍽️</span>
+      }
+    </div>
+
+    <div class="sheet">
+      <!-- Encabezado -->
+      @if (place) {
+        <h1>{{ place.name }}</h1>
+        <p class="meta">
+          @if (place.rating) {
+            <span class="rating">
+              <ion-icon name="star" aria-hidden="true"></ion-icon>
+              {{ place.rating.toFixed(1) }}
+              @if (place.ratingCount) {
+                <span class="muted">({{ formatCount(place.ratingCount) }})</span>
+              }
+            </span>
+            <span class="dot">·</span>
+          }
+          @if (place.type) {
+            <span>{{ place.type }}</span>
+          }
+          @if (place.price) {
+            <span class="dot">·</span>
+            <span>{{ place.price }}</span>
+          }
+          @if (place.distance !== undefined) {
+            <span class="dot">·</span>
+            <span>{{ formatDistance(place.distance) }}</span>
+          }
+        </p>
+        <p class="meta">
+          @if (place.openNow === true) {
+            <span class="status open">Abierto ahora</span>
+            @if (place.closesAt) {
+              <span class="muted">· cierra {{ place.closesAt }}</span>
+            }
+          } @else if (place.openNow === false) {
+            <span class="status closed">Cerrado ahora</span>
+          }
+        </p>
+      } @else {
+        <ion-skeleton-text [animated]="true" class="sk-title"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" class="sk-line"></ion-skeleton-text>
+      }
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button type="button" class="action primary" [disabled]="!place" (click)="openDirections()">
+          <ion-icon name="navigate"></ion-icon>
+          Cómo llegar
+        </button>
+        @if (phone) {
+          <a class="action" [href]="'tel:' + phone">
+            <ion-icon name="call"></ion-icon>
+            Llamar
+          </a>
+        }
+        @if (website) {
+          <button type="button" class="action" (click)="openWebsite()">
+            <ion-icon name="globe-outline"></ion-icon>
+            Web
+          </button>
+        }
+      </div>
+
+      @if (partial) {
+        <p class="notice">No pudimos cargar todos los datos de este lugar.
+          <button type="button" (click)="loadDetails()">Reintentar</button>
+        </p>
+      }
+
+      @if (loadingDetails) {
+        <div class="section">
+          <ion-skeleton-text [animated]="true" class="sk-line"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="sk-line short"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="sk-block"></ion-skeleton-text>
+        </div>
+      } @else {
+        @if (summary) {
+          <p class="summary">{{ summary }}</p>
+        }
+
+        <!-- Info -->
+        <div class="info">
+          @if (place?.fullAddress) {
+            <div class="info-row">
+              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+              <span>{{ place?.fullAddress }}</span>
+            </div>
+          }
+          @if (today) {
+            <button type="button" class="info-row hours-toggle" [attr.aria-expanded]="showWeek" (click)="showWeek = !showWeek">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              <span>Hoy: {{ today.hours }}</span>
+              <ion-icon name="chevron-down" class="chev" [class.open]="showWeek" aria-hidden="true"></ion-icon>
+            </button>
+            @if (showWeek) {
+              <ul class="week">
+                @for (d of week; track d.day) {
+                  <li [class.today]="d.today"><span>{{ d.day }}</span><span>{{ d.hours }}</span></li>
+                }
+              </ul>
+            }
+          }
+          @if (priceRange) {
+            <div class="info-row">
+              <span class="info-emoji" aria-hidden="true">💵</span>
+              <span>{{ priceRange }}</span>
+            </div>
+          }
+          @for (extra of extras; track extra) {
+            <div class="info-row">
+              <ion-icon name="card" aria-hidden="true"></ion-icon>
+              <span>{{ extra }}</span>
+            </div>
+          }
+        </div>
+
+        @if (features.length > 0) {
+          <section class="section">
+            <h2>Servicios</h2>
+            <div class="tags">
+              @for (f of features; track f.label) {
+                <span class="tag"><ion-icon [name]="f.icon" aria-hidden="true"></ion-icon>{{ f.label }}</span>
+              }
+            </div>
+          </section>
+        }
+
+        @if (offers.length > 0) {
+          <section class="section">
+            <h2>Ofrece</h2>
+            <div class="tags">
+              @for (o of offers; track o.label) {
+                <span class="tag"><span aria-hidden="true">{{ o.emoji }}</span>{{ o.label }}</span>
+              }
+            </div>
+          </section>
+        }
+
+        @if (reviews.length > 0) {
+          <section class="section">
+            <h2>Reseñas</h2>
+            @for (r of reviews; track $index) {
+              <article class="review">
+                <header>
+                  @if (r.photo) {
+                    <img [src]="r.photo" alt="" referrerpolicy="no-referrer" />
+                  } @else {
+                    <span class="avatar" aria-hidden="true">{{ r.author.charAt(0) }}</span>
+                  }
+                  <div>
+                    <strong>{{ r.author }}</strong>
+                    <span class="muted">
+                      @if (r.rating) { ★ {{ r.rating }} · }{{ r.when }}
+                    </span>
+                  </div>
+                </header>
+                <p>{{ r.text }}</p>
+              </article>
+            }
+          </section>
+        }
+
+        <p class="attribution">Datos de Google Maps</p>
+      }
+    </div>
+  }
+</ion-content>

@@ -1,20 +1,65 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="page">
+    <header class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="var(--ion-color-primary)" />
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <path d="M16 26V8" />
+          <path d="M16 13c-2.6-.2-4.4-1.8-5-4.4 2.6.2 4.4 1.8 5 4.4zM16 13c2.6-.2 4.4-1.8 5-4.4-2.6.2-4.4 1.8-5 4.4z" />
+          <path d="M16 18.5c-2.6-.2-4.4-1.8-5-4.4 2.6.2 4.4 1.8 5 4.4zM16 18.5c2.6-.2 4.4-1.8 5-4.4-2.6.2-4.4 1.8-5 4.4z" />
+          <path d="M16 24c-2.6-.2-4.4-1.8-5-4.4 2.6.2 4.4 1.8 5 4.4zM16 24c2.6-.2 4.4-1.8 5-4.4-2.6.2-4.4 1.8-5 4.4z" />
+        </g>
+      </svg>
+      <span class="brand-name">Wheat</span>
+    </header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <section class="intro">
+      <p class="greeting">{{ greeting }} 👋</p>
+      <h1>¿Qué tenés ganas de comer?</h1>
+    </section>
+
+    <button class="search-field ion-activatable" type="button" (click)="goToUbication()">
+      <ion-icon name="search" aria-hidden="true"></ion-icon>
+      <span>Buscar lugares para comer cerca…</span>
+      <ion-ripple-effect></ion-ripple-effect>
+    </button>
+
+    <button class="hero ion-activatable" type="button" (click)="goToUbication()">
+      <div class="hero-text">
+        <span class="hero-kicker">
+          <ion-icon name="location-sharp" aria-hidden="true"></ion-icon>
+          Cerca tuyo
+        </span>
+        <h2>Descubrí dónde comer en tu zona</h2>
+        <span class="hero-cta">
+          Buscar por ubicación
+          <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+        </span>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="bubble b1">🍔</span>
+        <span class="bubble b2">🍣</span>
+        <span class="bubble b3">🍕</span>
+      </div>
+      <ion-ripple-effect></ion-ripple-effect>
+    </button>
+
+    <section class="categories">
+      <h3>Categorías</h3>
+      <div class="grid">
+        @for (category of categories; track category.id) {
+          <button
+            class="tile ion-activatable"
+            type="button"
+            [style.--tint]="category.tint"
+            (click)="goToUbication(category)"
+          >
+            <span class="tile-icon" aria-hidden="true">{{ category.emoji }}</span>
+            <span class="tile-label">{{ category.label }}</span>
+            <ion-ripple-effect></ion-ripple-effect>
+          </button>
+        }
+      </div>
+    </section>
   </div>
 </ion-content>

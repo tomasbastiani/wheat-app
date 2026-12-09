@@ -1,0 +1,68 @@
+<ion-header class="w-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page">
+    <section class="intro">
+      @if (category) {
+        <span class="category-chip" [style.--tint]="category.tint">
+          <span aria-hidden="true">{{ category.emoji }}</span>
+          Buscando {{ category.label.toLowerCase() }}
+        </span>
+      }
+      <h1>¿Dónde estás?</h1>
+      <p>Te mostramos los lugares para comer que tenés más cerca.</p>
+    </section>
+
+    <ion-button class="locate-btn" expand="block" [disabled]="locating" (click)="useCurrentLocation()">
+      @if (locating) {
+        <ion-spinner name="crescent" slot="start"></ion-spinner>
+        Buscando tu ubicación…
+      } @else {
+        <ion-icon name="locate" slot="start" aria-hidden="true"></ion-icon>
+        Usar mi ubicación actual
+      }
+    </ion-button>
+
+    <div class="divider"><span>o ingresá una dirección</span></div>
+
+    <div class="field" [class.has-text]="hasText">
+      <ion-icon name="search" class="field-icon" aria-hidden="true"></ion-icon>
+      <input
+        #addressInput
+        type="text"
+        inputmode="search"
+        autocomplete="off"
+        enterkeyhint="search"
+        placeholder="Calle, número, barrio…"
+        aria-label="Dirección"
+        (input)="onInput()"
+        (keyup.enter)="searchTypedAddress()"
+      />
+      @if (hasText) {
+        <button type="button" class="clear" aria-label="Borrar dirección" (click)="clearInput()">
+          <ion-icon name="close-circle"></ion-icon>
+        </button>
+      }
+    </div>
+
+    <ion-button class="search-btn" expand="block" fill="outline" (click)="searchTypedAddress()">
+      Buscar en esta dirección
+    </ion-button>
+
+    @if (lastLocation) {
+      <section class="recent">
+        <h2>Reciente</h2>
+        <button type="button" class="recent-item" (click)="useLastLocation()">
+          <span class="recent-icon" aria-hidden="true"><ion-icon name="time-outline"></ion-icon></span>
+          <span class="recent-text">{{ lastLocation.address }}</span>
+        </button>
+      </section>
+    }
+  </div>
+</ion-content>

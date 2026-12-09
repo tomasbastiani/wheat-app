@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'wheatapp',
+  appId: 'com.wheat.app',
+  appName: 'Wheat',
   webDir: 'www'
 };
 

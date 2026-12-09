@@ -35,3 +35,81 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ---------------------------------------------------------------------------
+ * Wheat: estilos base compartidos
+ * ------------------------------------------------------------------------- */
+
+body {
+  background: var(--w-bg);
+  color: var(--w-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: 52px;
+}
+
+ion-toast {
+  --border-radius: 14px;
+  --box-shadow: var(--w-shadow-lg);
+  font-weight: 600;
+}
+
+/* Barra superior sin línea divisoria, del color del fondo */
+ion-header.w-header {
+  box-shadow: none;
+  &::after { display: none; }
+  ion-toolbar {
+    --background: var(--w-bg);
+    --border-width: 0;
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+  ion-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+}
+
+/* Desplegable de Google Places Autocomplete (se inserta en <body>) */
+.pac-container {
+  margin-top: 8px;
+  border: 1px solid var(--w-border);
+  border-radius: var(--w-radius-sm);
+  background: var(--w-surface);
+  box-shadow: var(--w-shadow-lg);
+  font-family: var(--ion-font-family);
+  overflow: hidden;
+  &::after { margin: 6px 10px; } /* logo "powered by Google" */
+}
+
+.pac-item {
+  padding: 12px 14px;
+  border-top: 1px solid var(--w-border);
+  color: var(--w-muted);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  &:first-child { border-top: 0; }
+  &:hover, &.pac-item-selected { background: var(--w-surface-2); }
+}
+
+.pac-item-query {
+  color: var(--w-text);
+  font-size: 15px;
+  font-weight: 600;
+  padding-right: 4px;
+}
+
+.pac-matched { color: var(--ion-color-primary); }
+.pac-icon { display: none; }

@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // Backend de Wheat (carpeta api/). Es la IP de la PC en la red local, para
+  // que también funcione desde un celular o emulador conectado al mismo Wi-Fi.
+  apiUrl: 'http://192.168.1.13:3000',
 };
 
 /*

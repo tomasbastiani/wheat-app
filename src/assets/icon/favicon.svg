@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e07a26"/>
+      <stop offset="1" stop-color="#b4470a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g fill="#fff">
+    <!-- tallo -->
+    <rect x="30.5" y="17" width="3" height="38" rx="1.5"/>
+    <!-- grano superior -->
+    <ellipse cx="32" cy="12.5" rx="3.1" ry="5.6"/>
+    <!-- granos izquierdos -->
+    <ellipse cx="25.6" cy="22" rx="3.1" ry="5.6" transform="rotate(-40 25.6 22)"/>
+    <ellipse cx="25.6" cy="31.5" rx="3.1" ry="5.6" transform="rotate(-40 25.6 31.5)"/>
+    <ellipse cx="25.6" cy="41" rx="3.1" ry="5.6" transform="rotate(-40 25.6 41)"/>
+    <!-- granos derechos -->
+    <ellipse cx="38.4" cy="22" rx="3.1" ry="5.6" transform="rotate(40 38.4 22)"/>
+    <ellipse cx="38.4" cy="31.5" rx="3.1" ry="5.6" transform="rotate(40 38.4 31.5)"/>
+    <ellipse cx="38.4" cy="41" rx="3.1" ry="5.6" transform="rotate(40 38.4 41)"/>
+  </g>
+</svg>
