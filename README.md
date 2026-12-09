@@ -52,3 +52,7 @@ Los íconos y el splash se generan desde `assets/*.png` con `npx capacitor-asset
 ## Seguridad
 
 Si encontrás un problema de seguridad, avisanos en privado desde la pestaña **Security › Report a vulnerability** del repositorio, en lugar de abrir un issue público.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Tomás Bastiani

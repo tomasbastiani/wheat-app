@@ -70,5 +70,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/tomasbastiani/wheat-app.git"
-  }
+  },
+  "license": "MIT"
 }
